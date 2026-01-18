@@ -1,0 +1,9 @@
+fieldset{
+    border: 1px solid;
+    padding: 10px;
+}
+
+legend{
+    float: none;
+    width: auto ;
+}

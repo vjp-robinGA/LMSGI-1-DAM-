@@ -1,0 +1,7 @@
+body > .container{
+    min-width: 400px;
+}
+
+textarea{
+    height: 120px;
+}

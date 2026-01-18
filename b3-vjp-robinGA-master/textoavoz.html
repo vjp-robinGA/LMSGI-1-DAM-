@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Robin González">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texto a Voz</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="css/textoavoz.css">
+
+</head>
+
+<body>
+
+    <div class="container col-6">
+
+        <h1 class="text-center">Convertir Texto a Voz</h1>
+        <p class="text-end"><abbr title="Application Programming Interface">API</abbr> <a
+                href="https://voicerss.org/">https://voicerss.org/</a></p>
+
+        <form action="https://api.voicerss.org/" method="get">
+
+            <input type="text" name="key" id="key" value="2b1f1a6c0aa54c7fb1f94bf39674060d" hidden>
+            <input type="text" name="hl" id="hl" value="es-es" hidden>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text">Opciones</span>
+
+                <div class="form-check form-check-inline ms-2">
+                    <input class="form-check-input" type="checkbox" name="b64" id="b64" value="true" disabled>
+                    <label class="form-check-label" for="b64">Base 64</label>
+                </div>
+
+                <div class="form-check form-check-inline ms-2">
+                    <input class="form-check-input" type="checkbox" name="ssml" id="ssml" value="true" disabled>
+                    <label class="form-check-label" for="ssml"><abbr
+                            title="Speech Synthesis Markup Language">SSML</abbr></label>
+                </div>
+
+            </div>
+
+            <div class="input-group mb-3">
+                <label for="v" class="input-group-text">Voz</label>
+                <select name="v" id="v" class="form-select">
+                    <option value="Camila">Camila (female)</option>
+                    <option value="Sofia">Sofia (female)</option>
+                    <option value="Luna">Luna (female)</option>
+                    <option value="Diego">Diego (male)</option>
+                </select>
+            </div>
+
+            <div class="input-group mb-3">
+                <label for="r" class="input-group-text">Velocidad del Habla</label>
+                <input class="form-control" type="range" name="r" id="r" value="0" min="-10" max="10" step="1">
+                <span class="input-group-text">0</span>
+            </div>
+
+            <div class="input-group mb-3">
+                <label for="c" class="input-group-text">Audio Codec</label>
+                <select name="c" id="c" class="form-select">
+                    <option value="MP3">MP3</option>
+                    <option value="WAV">WAV</option>
+                    <option value="AAC">AAC</option>
+                    <option value="OGG">OGG</option>
+                    <option value="CAF">CAF</option>
+                </select>
+            </div>
+
+            <div class="input-group mb-3">
+                <label class="input-group-text" for="f">Formato</label>
+                <input type="search" name="f" id="f" list="formatos" class="form-control" value="8khz_8bit_mono">
+                <datalist id="formatos">
+                    <option value="8khz_8bit_mono" label="8 kHz, 8 Bit, Mono">
+                    <option value="8khz_8bit_stereo" label="8 kHz, 8 Bit, Stereo">
+                    <option value="8khz_16bit_mono" label="8 kHz, 16 Bit, Mono">
+                    <option value="8khz_16bit_stereo" label="8 kHz, 16 Bit, Stereo">
+                    <option value="11khz_8bit_mono" label="11 kHz, 8 Bit, Mono">
+                    <option value="11khz_8bit_stereo" label="11 kHz, 8 Bit, Stereo">
+                    <option value="11khz_16bit_mono" label="11 kHz, 16 Bit, Mono">
+                    <option value="11khz_16bit_stereo" label="11 kHz, 16 Bit, Stereo">
+                    <option value="12khz_8bit_mono" label="12 kHz, 8 Bit, Mono">
+                    <option value="12khz_8bit_stereo" label="12 kHz, 8 Bit, Stereo">
+                    <option value="12khz_16bit_mono" label="12 kHz, 16 Bit, Mono">
+                    <option value="12khz_16bit_stereo" label="12 kHz, 16 Bit, Stereo">
+                    <option value="16khz_8bit_mono" label="16 kHz, 8 Bit, Mono">
+                    <option value="16khz_8bit_stereo" label="16 kHz, 8 Bit, Stereo">
+                    <option value="16khz_16bit_mono" label="16 kHz, 16 Bit, Mono">
+                    <option value="16khz_16bit_stereo" label="16 kHz, 16 Bit, Stereo">
+                    <option value="22khz_8bit_mono" label="22 kHz, 8 Bit, Mono">
+                    <option value="22khz_8bit_stereo" label="22 kHz, 8 Bit, Stereo">
+                    <option value="22khz_16bit_mono" label="22 kHz, 16 Bit, Mono">
+                    <option value="22khz_16bit_stereo" label="22 kHz, 16 Bit, Stereo">
+                    <option value="24khz_8bit_mono" label="24 kHz, 8 Bit, Mono">
+                    <option value="24khz_8bit_stereo" label="24 kHz, 8 Bit, Stereo">
+                    <option value="24khz_16bit_mono" label="24 kHz, 16 Bit, Mono">
+                    <option value="24khz_16bit_stereo" label="24 kHz, 16 Bit, Stereo">
+                    <option value="32khz_8bit_mono" label="32 kHz, 8 Bit, Mono">
+                    <option value="32khz_8bit_stereo" label="32 kHz, 8 Bit, Stereo">
+                    <option value="32khz_16bit_mono" label="32 kHz, 16 Bit, Mono">
+                    <option value="32khz_16bit_stereo" label="32 kHz, 16 Bit, Stereo">
+                    <option value="44khz_8bit_mono" label="44 kHz, 8 Bit, Mono">
+                    <option value="44khz_8bit_stereo" label="44 kHz, 8 Bit, Stereo">
+                    <option value="44khz_16bit_mono" label="44 kHz, 16 Bit, Mono">
+                    <option value="44khz_16bit_stereo" label="44 kHz, 16 Bit, Stereo">
+                    <option value="48khz_8bit_mono" label="48 kHz, 8 Bit, Mono">
+                    <option value="48khz_8bit_stereo" label="48 kHz, 8 Bit, Stereo">
+                    <option value="48khz_16bit_mono" label="48 kHz, 16 Bit, Mono">
+                    <option value="48khz_16bit_stereo" label="48 kHz, 16 Bit, Stereo">
+                    <option value="alaw_8khz_mono" label="ALaw, 8 kHz, Mono">
+                    <option value="alaw_8khz_stereo" label="ALaw, 8 kHz, Stereo">
+                    <option value="alaw_11khz_mono" label="ALaw, 11 kHz, Mono">
+                    <option value="alaw_11khz_stereo" label="ALaw, 11 kHz, Stereo">
+                    <option value="alaw_22khz_mono" label="ALaw, 22 kHz, Mono">
+                    <option value="alaw_22khz_stereo" label="ALaw, 22 kHz, Stereo">
+                    <option value="alaw_44khz_mono" label="ALaw, 44 kHz, Mono">
+                    <option value="alaw_44khz_stereo" label="ALaw, 44 kHz, Stereo">
+                    <option value="ulaw_8khz_mono" label="uLaw, 8 kHz, Mono">
+                    <option value="ulaw_8khz_stereo" label="uLaw, 8 kHz, Stereo">
+                    <option value="ulaw_11khz_mono" label="uLaw, 11 kHz, Mono">
+                    <option value="ulaw_11khz_stereo" label="uLaw, 11 kHz, Stereo">
+                    <option value="ulaw_22khz_mono" label="uLaw, 22 kHz, Mono">
+                    <option value="ulaw_22khz_stereo" label="uLaw, 22 kHz, Stereo">
+                    <option value="ulaw_44khz_mono" label="uLaw, 44 kHz, Mono">
+                </datalist>
+            </div>
+
+            <div class="input-group mb-3">
+                <label for="src" class="input-group-text">Texto</label>
+                <textarea name="src" id="src" class="form-control" required
+                    placeholder="Introducir Texto Aqui"></textarea>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <button class="btn btn-primary w-100" type="submit" formtarget="audio">Convertir (iframe)</button>
+                </div>
+                <div class="col">
+                    <button class="btn btn-primary w-100" type="submit" formtarget="vta">Convertir (nueva vta)</button>
+                </div>
+            </div>
+
+        </form>
+
+        <div class="mt-3">
+            <iframe class="w-100 bg-black" src="" name="audio"></iframe>
+        </div>
+
+        <p><a href="audio/texto.mp3" download>Texto MP3 Ejemplo (Descargar)</a></p>
+
+    </div>
+
+</body>
+
+</html>
